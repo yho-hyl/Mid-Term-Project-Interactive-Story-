@@ -78,13 +78,13 @@ const scaleQuestions = [
 
 const noteQuestions = [
     {
-        image: "images/Note/Treble-Clef.webp",
+        image: "images/Note/Treble-Clef.png",
         question: "What symbol is this?",
         choices: ["Viola clef", "Treble Clef"],
         correct: 1
     },
     {
-        image: "images/Note/Semibreve.webp",
+        image: "images/Note/Semibreve.png",
         question: "What symbol is this?",
         choices: ["16 beats", "Semibreve"],
         correct: 1
@@ -136,8 +136,8 @@ const noteQuestions = [
 function startBattle() {
     score = 0;
     displayText(
-        "Welcome to the Musical Battle Royale.",
-        "Choose your challenge to begin.",
+        "僕のミッドタームのプロジェクトえようこ。",
+        "どっちか選んで",
     );
 
     changeImage("images/stage.jpg");
@@ -173,7 +173,7 @@ function displayQuestion(index) {
     p3.style.color = "black"; 
 
     displayText(
-        "Battle Question " + (index + 1),
+        "問題　" + (index + 1),
         q.question,
         ""
     );
@@ -197,10 +197,10 @@ function answer(index, choice) {
 
     if (choice === q.correct) {
         score++;
-        p3.textContent = "Correct! Your music overwhelms your rival.";
+        p3.textContent = "正解";
         p3.style.color = "green";
     } else {
-        p3.textContent = "Incorrect! Your rival counters.";
+        p3.textContent = "違う";
         p3.style.color = "red";
     }
 
@@ -216,20 +216,20 @@ function finishQuiz() {
     changeImage("images/FIN.jpg");
 
     displayText(
-        "The Musical Battle Ends.",
-        "Final Score: " + score + " / " + currentQuestions.length,
+        "終了",
+        "最終点数: " + score + " / " + currentQuestions.length,
         ""
     );
 
     if (score >= 7) {
-        p3.textContent = "You win the Musical Battle Royale!";
+        p3.textContent = "勝利";
         p3.style.color = "green";
     } else {
-        p3.textContent = "Your music fades. You are defeated.";
+        p3.textContent = "敗北";
         p3.style.color = "red";
     }
 
-    btn1.textContent = "Main Menu";
+    btn1.textContent = "メインメニュー";
     btn1.style.display = "inline-block";
     btn1.onclick = function() {
         startBattle();
